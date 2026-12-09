@@ -1,0 +1,198 @@
+{
+  "dataset": "PolyAI/banking77",
+  "n_intents": 77,
+  "splits": {
+    "train": 9002,
+    "validation": 1001,
+    "test": 3080
+  },
+  "validation_split": {
+    "source": "train",
+    "size": 0.1,
+    "stratified": true,
+    "random_state": 42
+  },
+  "class_distribution": {
+    "train_min": 32,
+    "train_max": 168,
+    "train_mean": 116.9,
+    "train_imbalance_ratio": 5.25,
+    "test_min": 40,
+    "test_max": 40,
+    "smallest_train_classes": {
+      "card_acceptance": 53,
+      "virtual_card_not_working": 37,
+      "contactless_not_working": 32
+    },
+    "largest_train_classes": {
+      "card_payment_fee_charged": 168,
+      "direct_debit_payment_not_recognised": 164,
+      "balance_not_updated_after_cheque_or_cash_deposit": 163
+    }
+  },
+  "lengths": {
+    "words": {
+      "count": 13083.0,
+      "mean": 11.7,
+      "std": 7.6,
+      "min": 2.0,
+      "50%": 10.0,
+      "95%": 28.0,
+      "99%": 42.0,
+      "max": 79.0
+    },
+    "tokens": {
+      "count": 13083.0,
+      "mean": 15.9,
+      "std": 8.9,
+      "min": 4.0,
+      "50%": 13.0,
+      "95%": 35.0,
+      "99%": 51.0,
+      "max": 98.0
+    },
+    "share_within_64_tokens": 0.9973,
+    "n_truncated_at_64": 35
+  },
+  "duplicates": {
+    "duplicate_texts_in_train": 4,
+    "duplicate_texts_with_different_labels": 0,
+    "test_texts_also_in_train": 6
+  },
+  "top_confusable_pairs": [
+    {
+      "intent_a": "card_payment_wrong_exchange_rate",
+      "intent_b": "wrong_exchange_rate_for_cash_withdrawal",
+      "cosine": 0.8107,
+      "flow_a": "card_payment_problem",
+      "flow_b": "fees_and_charges",
+      "crosses_flow": true
+    },
+    {
+      "intent_a": "top_up_failed",
+      "intent_b": "top_up_reverted",
+      "cosine": 0.7848,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "pending_top_up",
+      "intent_b": "top_up_failed",
+      "cosine": 0.7548,
+      "flow_a": "balance_account_info",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": true
+    },
+    {
+      "intent_a": "verify_my_identity",
+      "intent_b": "why_verify_identity",
+      "cosine": 0.7543,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "pending_top_up",
+      "intent_b": "top_up_reverted",
+      "cosine": 0.7211,
+      "flow_a": "balance_account_info",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": true
+    },
+    {
+      "intent_a": "getting_virtual_card",
+      "intent_b": "virtual_card_not_working",
+      "cosine": 0.7064,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "card_payment_fee_charged",
+      "intent_b": "transfer_fee_charged",
+      "cosine": 0.6768,
+      "flow_a": "fees_and_charges",
+      "flow_b": "fees_and_charges",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "cash_withdrawal_charge",
+      "intent_b": "transfer_fee_charged",
+      "cosine": 0.6732,
+      "flow_a": "fees_and_charges",
+      "flow_b": "fees_and_charges",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "card_payment_fee_charged",
+      "intent_b": "cash_withdrawal_charge",
+      "cosine": 0.669,
+      "flow_a": "fees_and_charges",
+      "flow_b": "fees_and_charges",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "declined_card_payment",
+      "intent_b": "reverted_card_payment?",
+      "cosine": 0.6649,
+      "flow_a": "card_payment_problem",
+      "flow_b": "card_payment_problem",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "top_up_failed",
+      "intent_b": "topping_up_by_card",
+      "cosine": 0.6605,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "disposable_card_limits",
+      "intent_b": "get_disposable_virtual_card",
+      "cosine": 0.6562,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "unable_to_verify_identity",
+      "intent_b": "why_verify_identity",
+      "cosine": 0.6544,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "unable_to_verify_identity",
+      "intent_b": "verify_my_identity",
+      "cosine": 0.6249,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent_a": "top_up_by_cash_or_cheque",
+      "intent_b": "topping_up_by_card",
+      "cosine": 0.6224,
+      "flow_a": "escalate_to_human",
+      "flow_b": "escalate_to_human",
+      "crosses_flow": false
+    }
+  ],
+  "routing_coverage": {
+    "n_intents_handled": 28,
+    "n_intents_escalated": 49,
+    "share_test_handled": 0.3636,
+    "share_test_sensitive": 0.039,
+    "intents_per_flow": {
+      "fees_and_charges": 8,
+      "card_payment_problem": 6,
+      "transfer_issue": 6,
+      "balance_account_info": 4,
+      "lost_or_stolen_card": 2,
+      "refund_request": 2
+    }
+  }
+}

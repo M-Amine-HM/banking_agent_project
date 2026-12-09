@@ -1,0 +1,236 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "index": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "dimension": 384,
+    "n_documents": 27,
+    "faq_fingerprint": "d069a6fc81e3ecd2",
+    "built_at": "2026-12-08T18:50:11+00:00"
+  },
+  "rerankers_tested": [
+    "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "BAAI/bge-reranker-base"
+  ],
+  "candidates_for_rerank": 10,
+  "top_k_given_to_agent": 3,
+  "agent_uses": "dense only",
+  "eval_set": {
+    "handwritten": 27,
+    "banking77": 32,
+    "banking77_sampling": "2 test messages per intent, random_state=SEED"
+  },
+  "device": "cuda",
+  "results": {
+    "dense only (FAISS)": {
+      "ms_per_query": 11.4,
+      "all": {
+        "n": 59,
+        "recall@1": 0.7119,
+        "recall@3": 0.9322,
+        "recall@5": 0.9661,
+        "mrr": 0.822
+      },
+      "handwritten": {
+        "n": 27,
+        "recall@1": 0.7407,
+        "recall@3": 0.8889,
+        "recall@5": 0.963,
+        "mrr": 0.821
+      },
+      "banking77": {
+        "n": 32,
+        "recall@1": 0.6875,
+        "recall@3": 0.9688,
+        "recall@5": 0.9688,
+        "mrr": 0.8229
+      }
+    },
+    "dense + rerank ms-marco-MiniLM-L-6": {
+      "ms_per_query": 67.1,
+      "all": {
+        "n": 59,
+        "recall@1": 0.6271,
+        "recall@3": 0.8814,
+        "recall@5": 0.9492,
+        "mrr": 0.7615
+      },
+      "handwritten": {
+        "n": 27,
+        "recall@1": 0.6296,
+        "recall@3": 0.8889,
+        "recall@5": 0.963,
+        "mrr": 0.7654
+      },
+      "banking77": {
+        "n": 32,
+        "recall@1": 0.625,
+        "recall@3": 0.875,
+        "recall@5": 0.9375,
+        "mrr": 0.7581
+      }
+    },
+    "dense + rerank bge-reranker-base": {
+      "ms_per_query": 314.9,
+      "all": {
+        "n": 59,
+        "recall@1": 0.5932,
+        "recall@3": 0.9153,
+        "recall@5": 1.0,
+        "mrr": 0.7681
+      },
+      "handwritten": {
+        "n": 27,
+        "recall@1": 0.7037,
+        "recall@3": 0.963,
+        "recall@5": 1.0,
+        "mrr": 0.8426
+      },
+      "banking77": {
+        "n": 32,
+        "recall@1": 0.5,
+        "recall@3": 0.875,
+        "recall@5": 1.0,
+        "mrr": 0.7052
+      }
+    }
+  },
+  "misses_dense_only": [
+    {
+      "set": "handwritten",
+      "question": "why is my outgoing payment still showing as in progress?",
+      "expected": "FAQ-012",
+      "rank": 3.0,
+      "rerank_rank": 3.0,
+      "top1": "FAQ-002"
+    },
+    {
+      "set": "handwritten",
+      "question": "the money I sent came back saying the account is closed",
+      "expected": "FAQ-013",
+      "rank": 4.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-024"
+    },
+    {
+      "set": "handwritten",
+      "question": "can I stop a payment I just sent to the wrong person?",
+      "expected": "FAQ-014",
+      "rank": 6.0,
+      "rerank_rank": 3.0,
+      "top1": "FAQ-024"
+    },
+    {
+      "set": "handwritten",
+      "question": "I deposited cash yesterday and it's still not in my account",
+      "expected": "FAQ-016",
+      "rank": 3.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-011"
+    },
+    {
+      "set": "handwritten",
+      "question": "why is there an extra charge when I shop in pounds while travelling?",
+      "expected": "FAQ-019",
+      "rank": 3.0,
+      "rerank_rank": 6.0,
+      "top1": "FAQ-021"
+    },
+    {
+      "set": "handwritten",
+      "question": "do you charge me for sending money to the United States?",
+      "expected": "FAQ-020",
+      "rank": 4.0,
+      "rerank_rank": 4.0,
+      "top1": "FAQ-021"
+    },
+    {
+      "set": "handwritten",
+      "question": "I want my money back for a payment that was taken by mistake",
+      "expected": "FAQ-022",
+      "rank": 2.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-024"
+    },
+    {
+      "set": "banking77",
+      "question": "Why am I being charged more ?",
+      "expected": "FAQ-004",
+      "rank": 2.0,
+      "rerank_rank": 6.0,
+      "top1": "FAQ-021"
+    },
+    {
+      "set": "banking77",
+      "question": "Why did I get charged a fee when I tried to obtain cash?",
+      "expected": "FAQ-018",
+      "rank": 6.0,
+      "rerank_rank": 7.0,
+      "top1": "FAQ-021"
+    },
+    {
+      "set": "banking77",
+      "question": "I think someone else is using my card.  There are transactions I didn't make.",
+      "expected": "FAQ-009",
+      "rank": 2.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-003"
+    },
+    {
+      "set": "banking77",
+      "question": "Can I use app to freeze account and dispute fraud?",
+      "expected": "FAQ-009",
+      "rank": 2.0,
+      "rerank_rank": 3.0,
+      "top1": "FAQ-007"
+    },
+    {
+      "set": "banking77",
+      "question": "Why didn't my transfer go through?",
+      "expected": "FAQ-013",
+      "rank": 2.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-011"
+    },
+    {
+      "set": "banking77",
+      "question": "Help!  I can't find my card.",
+      "expected": "FAQ-006",
+      "rank": 2.0,
+      "rerank_rank": 3.0,
+      "top1": "FAQ-003"
+    },
+    {
+      "set": "banking77",
+      "question": "I want this amount reversed out of my account.",
+      "expected": "FAQ-022",
+      "rank": 3.0,
+      "rerank_rank": 5.0,
+      "top1": "FAQ-024"
+    },
+    {
+      "set": "banking77",
+      "question": "I completed an in country transfer a few days ago and was sure to check the account information several times since the transaction was completed, but the funds are still not available. What is the problem?",
+      "expected": "FAQ-011",
+      "rank": 2.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-012"
+    },
+    {
+      "set": "banking77",
+      "question": "How long do I have to wait for a transfer from the US?",
+      "expected": "FAQ-010",
+      "rank": 2.0,
+      "rerank_rank": 1.0,
+      "top1": "FAQ-012"
+    },
+    {
+      "set": "banking77",
+      "question": "How long is it going to take for my funds to show in my account?",
+      "expected": "FAQ-010",
+      "rank": 3.0,
+      "rerank_rank": 4.0,
+      "top1": "FAQ-023"
+    }
+  ]
+}

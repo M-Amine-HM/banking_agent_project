@@ -1,0 +1,15 @@
+{
+  "model": "tfidf(1-2gram) + logistic_regression(C=10)",
+  "validation": {
+    "accuracy": 0.8821,
+    "macro_f1": 0.8772,
+    "flow_accuracy": 0.954
+  },
+  "test": {
+    "accuracy": 0.8896,
+    "macro_f1": 0.8897,
+    "flow_accuracy": 0.9549
+  },
+  "train_seconds": 15.5,
+  "inference_ms_per_message_cpu": 0.024
+}

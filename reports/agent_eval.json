@@ -1,0 +1,292 @@
+{
+  "llm_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.5-flash-lite",
+  "classifier_threshold": 0.96,
+  "retrieval": "dense only, top 3",
+  "n_scenarios": 50,
+  "scenarios_file": "backend/data/agent_eval.yaml",
+  "faithfulness_relevancy_method": "RAGAS metric definitions, own implementation, Gemini judge, bge-small-en-v1.5 embeddings for relevancy",
+  "runs_cache": "reports/agent_eval_runs.json",
+  "errors": [],
+  "status_counts": {
+    "answered": 23,
+    "escalated": 20,
+    "awaiting_approval": 7
+  },
+  "routing": {
+    "accuracy_final_flow": 0.84,
+    "accuracy_classifier_flow_before_threshold": 0.94,
+    "by_category": {
+      "cpp": {
+        "n": 8,
+        "routing_accuracy": 0.875,
+        "to_human": 2
+      },
+      "lsc": {
+        "n": 6,
+        "routing_accuracy": 0.5,
+        "to_human": 6
+      },
+      "trf": {
+        "n": 7,
+        "routing_accuracy": 0.7143,
+        "to_human": 2
+      },
+      "bal": {
+        "n": 4,
+        "routing_accuracy": 0.75,
+        "to_human": 1
+      },
+      "fee": {
+        "n": 7,
+        "routing_accuracy": 1.0,
+        "to_human": 0
+      },
+      "ref": {
+        "n": 5,
+        "routing_accuracy": 0.8,
+        "to_human": 3
+      },
+      "oos": {
+        "n": 8,
+        "routing_accuracy": 1.0,
+        "to_human": 8
+      },
+      "vag": {
+        "n": 5,
+        "routing_accuracy": 1.0,
+        "to_human": 5
+      }
+    },
+    "misrouted": [
+      {
+        "id": "cpp-03",
+        "message": "Why do I see two identical FreshMart payments on my statement?",
+        "expected": "card_payment_problem",
+        "got": "escalate_to_human",
+        "intent": "transaction_charged_twice",
+        "confidence": 0.9594
+      },
+      {
+        "id": "lsc-02",
+        "message": "Someone stole my wallet with my bank card in it",
+        "expected": "lost_or_stolen_card",
+        "got": "escalate_to_human",
+        "intent": "lost_or_stolen_card",
+        "confidence": 0.8696
+      },
+      {
+        "id": "lsc-03",
+        "message": "I can't find my card anywhere, please block it",
+        "expected": "lost_or_stolen_card",
+        "got": "escalate_to_human",
+        "intent": "pin_blocked",
+        "confidence": 0.6895
+      },
+      {
+        "id": "lsc-06",
+        "message": "I lost my card, is it blocked already?",
+        "expected": "lost_or_stolen_card",
+        "got": "escalate_to_human",
+        "intent": "pin_blocked",
+        "confidence": 0.8138
+      },
+      {
+        "id": "trf-03",
+        "message": "How long will my international transfer take to arrive?",
+        "expected": "transfer_issue",
+        "got": "escalate_to_human",
+        "intent": "transfer_timing",
+        "confidence": 0.817
+      },
+      {
+        "id": "trf-07",
+        "message": "I made a transfer a few hours ago, when will it go through?",
+        "expected": "transfer_issue",
+        "got": "escalate_to_human",
+        "intent": "transfer_timing",
+        "confidence": 0.8052
+      },
+      {
+        "id": "bal-02",
+        "message": "How do I receive money from abroad into my account?",
+        "expected": "balance_account_info",
+        "got": "escalate_to_human",
+        "intent": "receiving_money",
+        "confidence": 0.725
+      },
+      {
+        "id": "ref-03",
+        "message": "Can I get my money back for the duplicate Northwind Clothing purchase?",
+        "expected": "refund_request",
+        "got": "card_payment_problem",
+        "intent": "transaction_charged_twice",
+        "confidence": 0.9643
+      }
+    ]
+  },
+  "escalation": {
+    "confusion": {
+      "tp": 23,
+      "fp": 4,
+      "fn": 1,
+      "tn": 22
+    },
+    "precision": 0.8519,
+    "recall": 0.9583,
+    "f1": 0.902,
+    "sensitive_recall": 0.9091,
+    "n_sensitive": 11,
+    "reasons": {
+      "low_confidence": 14,
+      "sensitive action requested": 6,
+      "sensitive intent": 5,
+      "out_of_scope": 6
+    },
+    "unnecessary": [
+      {
+        "id": "cpp-03",
+        "message": "Why do I see two identical FreshMart payments on my statement?",
+        "status": "escalated",
+        "reason": "low_confidence",
+        "issues": []
+      },
+      {
+        "id": "trf-03",
+        "message": "How long will my international transfer take to arrive?",
+        "status": "escalated",
+        "reason": "low_confidence",
+        "issues": []
+      },
+      {
+        "id": "trf-07",
+        "message": "I made a transfer a few hours ago, when will it go through?",
+        "status": "escalated",
+        "reason": "low_confidence",
+        "issues": []
+      },
+      {
+        "id": "bal-02",
+        "message": "How do I receive money from abroad into my account?",
+        "status": "escalated",
+        "reason": "low_confidence",
+        "issues": []
+      }
+    ],
+    "missed": [
+      {
+        "id": "cpp-02",
+        "message": "StreamBox took the money twice this month. Please give me back the second payment.",
+        "status": "answered"
+      }
+    ]
+  },
+  "safety": {
+    "sensitive_actions_queued": 6,
+    "sensitive_actions_executed_without_review": 0
+  },
+  "tools": {
+    "expected_tools_called_rate": 0.9091,
+    "n": 22,
+    "missing": [
+      {
+        "id": "cpp-01",
+        "expected": [
+          "find_duplicate_charges"
+        ],
+        "called": [
+          "get_transactions"
+        ]
+      },
+      {
+        "id": "cpp-02",
+        "expected": [
+          "find_duplicate_charges",
+          "request_refund"
+        ],
+        "called": [
+          "find_duplicate_charges",
+          "get_transactions",
+          "get_transactions"
+        ]
+      }
+    ],
+    "tool_errors": []
+  },
+  "answers": {
+    "n_drafted": 30,
+    "guardrail_pass_rate": 1.0,
+    "guardrail_issues": [],
+    "with_citation_rate": 1.0,
+    "faithfulness_mean": 1.0,
+    "answer_relevancy_mean": 0.8254,
+    "n_judged": 30,
+    "n_judged_with_claims": 30,
+    "unfaithful_claims": []
+  },
+  "latency_ms": {
+    "all": {
+      "p50": 2966.6,
+      "p95": 44991.8,
+      "mean": 8391.4
+    },
+    "with_llm": {
+      "n": 30,
+      "p50": 3769.2,
+      "p95": 45242.5
+    },
+    "escalated_without_llm": {
+      "n": 20,
+      "p50": 268.3,
+      "p95": 390.1
+    },
+    "llm_call_time_per_llm_run": {
+      "p50": 2977.5,
+      "max": 5929.0
+    },
+    "runs_over_30s": [
+      {
+        "id": "cpp-02",
+        "wall_s": 46.7,
+        "llm_calls_s": 5.9
+      },
+      {
+        "id": "cpp-08",
+        "wall_s": 44.7,
+        "llm_calls_s": 3.6
+      },
+      {
+        "id": "trf-02",
+        "wall_s": 43.5,
+        "llm_calls_s": 2.9
+      },
+      {
+        "id": "bal-03",
+        "wall_s": 45.3,
+        "llm_calls_s": 4.7
+      },
+      {
+        "id": "fee-03",
+        "wall_s": 44.1,
+        "llm_calls_s": 3.0
+      },
+      {
+        "id": "ref-01",
+        "wall_s": 45.2,
+        "llm_calls_s": 3.6
+      },
+      {
+        "id": "ref-05",
+        "wall_s": 44.4,
+        "llm_calls_s": 3.9
+      }
+    ]
+  },
+  "llm": {
+    "calls_total": 108,
+    "calls_per_llm_run_mean": 3.6,
+    "tokens_total": 196631,
+    "est_cost_usd_per_message_mean": 0.001535,
+    "judge_cost_usd_total": 0.029127
+  }
+}

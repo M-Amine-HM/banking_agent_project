@@ -1,0 +1,54 @@
+# Retrieval evaluation set (Step 4). Each question has ONE expected FAQ document.
+#
+# 1. `handwritten`: one customer-style question per FAQ document, written for this
+#    project and phrased differently from the document (no copied sentences).
+# 2. `banking77_intents`: intents whose answer lives in one clear FAQ document. The
+#    notebook samples real Banking77 *test* messages of these intents (fixed seed),
+#    so part of the evaluation uses phrasing we did not write ourselves.
+
+handwritten:
+  - {question: "I paid for groceries once but the payment shows up two times on my account", expected: FAQ-001}
+  - {question: "there's a charge sitting as pending since Tuesday, when will it go through?", expected: FAQ-002}
+  - {question: "what is this payment from CloudHost Inc? I never bought anything there", expected: FAQ-003}
+  - {question: "I paid in dollars and the euro amount on my statement looks too high", expected: FAQ-004}
+  - {question: "why does the shop terminal keep refusing my card", expected: FAQ-005}
+  - {question: "I think someone took my card out of my bag on the train", expected: FAQ-006}
+  - {question: "what's the difference between pausing my card and cancelling it for good?", expected: FAQ-007}
+  - {question: "how many days until the new card arrives after I lost mine", expected: FAQ-008}
+  - {question: "I typed my card number on a weird website, what should I do now?", expected: FAQ-009}
+  - {question: "how long does it take to send money to another bank in Europe?", expected: FAQ-010}
+  - {question: "my landlord says the rent I sent him never arrived", expected: FAQ-011}
+  - {question: "why is my outgoing payment still showing as in progress?", expected: FAQ-012}
+  - {question: "the money I sent came back saying the account is closed", expected: FAQ-013}
+  - {question: "can I stop a payment I just sent to the wrong person?", expected: FAQ-014}
+  - {question: "what's the difference between my available and booked balance", expected: FAQ-015}
+  - {question: "I deposited cash yesterday and it's still not in my account", expected: FAQ-016}
+  - {question: "how much does the premium plan cost every month?", expected: FAQ-017}
+  - {question: "I got charged a fee for taking money out of the cash machine", expected: FAQ-018}
+  - {question: "why is there an extra charge when I shop in pounds while travelling?", expected: FAQ-019}
+  - {question: "do you charge me for sending money to the United States?", expected: FAQ-020}
+  - {question: "is adding money to my account with my debit card free?", expected: FAQ-021}
+  - {question: "I want my money back for a payment that was taken by mistake", expected: FAQ-022}
+  - {question: "the shop said they gave me my money back last week but I don't see it", expected: FAQ-023}
+  - {question: "my hotel booking payment says reverted, what does that mean?", expected: FAQ-024}
+  - {question: "can I talk to a real person instead of a bot?", expected: FAQ-025}
+  - {question: "my card runs out next month, do I need to do anything?", expected: FAQ-026}
+  - {question: "someone called saying they were from the bank and asked for my PIN", expected: FAQ-027}
+
+banking77_intents:
+  transaction_charged_twice: FAQ-001
+  pending_card_payment: FAQ-002
+  card_payment_not_recognised: FAQ-003
+  card_payment_wrong_exchange_rate: FAQ-004
+  declined_card_payment: FAQ-005
+  lost_or_stolen_card: FAQ-006
+  compromised_card: FAQ-009
+  transfer_timing: FAQ-010
+  transfer_not_received_by_recipient: FAQ-011
+  pending_transfer: FAQ-012
+  failed_transfer: FAQ-013
+  cash_withdrawal_charge: FAQ-018
+  exchange_charge: FAQ-019
+  transfer_fee_charged: FAQ-020
+  request_refund: FAQ-022
+  Refund_not_showing_up: FAQ-023

@@ -1,0 +1,195 @@
+{
+  "seed": 42,
+  "reference_date": "2026-11-30",
+  "counts": {
+    "customers": 100,
+    "accounts": 128,
+    "cards": 141,
+    "transfers": 487,
+    "transactions": 3009
+  },
+  "transactions_by_type": {
+    "atm_withdrawal": 215,
+    "card_payment": 1967,
+    "fee": 270,
+    "refund": 70,
+    "transfer_in": 300,
+    "transfer_out": 187
+  },
+  "transactions_by_status": {
+    "completed": 2929,
+    "declined": 10,
+    "pending": 48,
+    "reverted": 22
+  },
+  "planted": {
+    "duplicate_charges": [
+      {
+        "customer_id": "CUST-0002",
+        "card_id": "CARD-00002",
+        "original_tx_id": "TX-001619",
+        "duplicate_tx_id": "TX-001620",
+        "merchant": "Corner Grocer",
+        "amount_eur": 8.98
+      },
+      {
+        "customer_id": "CUST-0062",
+        "card_id": "CARD-00089",
+        "original_tx_id": "TX-001290",
+        "duplicate_tx_id": "TX-001291",
+        "merchant": "StreamBox",
+        "amount_eur": 16.45
+      },
+      {
+        "customer_id": "CUST-0068",
+        "card_id": "CARD-00097",
+        "original_tx_id": "TX-000825",
+        "duplicate_tx_id": "TX-000826",
+        "merchant": "FreshMart",
+        "amount_eur": 25.56
+      },
+      {
+        "customer_id": "CUST-0029",
+        "card_id": "CARD-00044",
+        "original_tx_id": "TX-002462",
+        "duplicate_tx_id": "TX-002463",
+        "merchant": "Olive & Thyme",
+        "amount_eur": 50.48
+      },
+      {
+        "customer_id": "CUST-0076",
+        "card_id": "CARD-00106",
+        "original_tx_id": "TX-001385",
+        "duplicate_tx_id": "TX-001386",
+        "merchant": "Northwind Clothing",
+        "amount_eur": 84.68
+      },
+      {
+        "customer_id": "CUST-0092",
+        "card_id": "CARD-00128",
+        "original_tx_id": "TX-000394",
+        "duplicate_tx_id": "TX-000395",
+        "merchant": "PixelPlay Games",
+        "amount_eur": 19.33
+      },
+      {
+        "customer_id": "CUST-0010",
+        "card_id": "CARD-00016",
+        "original_tx_id": "TX-001450",
+        "duplicate_tx_id": "TX-001451",
+        "merchant": "Cafe Lumen",
+        "amount_eur": 7.17
+      },
+      {
+        "customer_id": "CUST-0030",
+        "card_id": "CARD-00045",
+        "original_tx_id": "TX-000947",
+        "duplicate_tx_id": "TX-000948",
+        "merchant": "QuickRide Taxi",
+        "amount_eur": 28.59
+      },
+      {
+        "customer_id": "CUST-0037",
+        "card_id": "CARD-00055",
+        "original_tx_id": "TX-001115",
+        "duplicate_tx_id": "TX-001116",
+        "merchant": "FreshMart",
+        "amount_eur": 30.13
+      },
+      {
+        "customer_id": "CUST-0071",
+        "card_id": "CARD-00100",
+        "original_tx_id": "TX-000467",
+        "duplicate_tx_id": "TX-000468",
+        "merchant": "PixelPlay Games",
+        "amount_eur": 21.31
+      },
+      {
+        "customer_id": "CUST-0034",
+        "card_id": "CARD-00050",
+        "original_tx_id": "TX-001696",
+        "duplicate_tx_id": "TX-001697",
+        "merchant": "GreenLeaf Market",
+        "amount_eur": 47.16
+      },
+      {
+        "customer_id": "CUST-0026",
+        "card_id": "CARD-00040",
+        "original_tx_id": "TX-002179",
+        "duplicate_tx_id": "TX-002180",
+        "merchant": "PageTurn Books",
+        "amount_eur": 29.6
+      },
+      {
+        "customer_id": "CUST-0015",
+        "card_id": "CARD-00022",
+        "original_tx_id": "TX-001377",
+        "duplicate_tx_id": "TX-001378",
+        "merchant": "CityTransit",
+        "amount_eur": 7.82
+      },
+      {
+        "customer_id": "CUST-0041",
+        "card_id": "CARD-00062",
+        "original_tx_id": "TX-001329",
+        "duplicate_tx_id": "TX-001330",
+        "merchant": "UrbanFuel",
+        "amount_eur": 76.82
+      },
+      {
+        "customer_id": "CUST-0054",
+        "card_id": "CARD-00080",
+        "original_tx_id": "TX-000438",
+        "duplicate_tx_id": "TX-000439",
+        "merchant": "Bloom Pharmacy",
+        "amount_eur": 14.41
+      }
+    ],
+    "pending_transfers_on_time": [
+      "TRF-00471",
+      "TRF-00472",
+      "TRF-00473",
+      "TRF-00474",
+      "TRF-00475",
+      "TRF-00476"
+    ],
+    "pending_transfers_overdue": [
+      "TRF-00477",
+      "TRF-00478",
+      "TRF-00479",
+      "TRF-00480",
+      "TRF-00481",
+      "TRF-00482"
+    ],
+    "failed_transfers": [
+      "TRF-00483",
+      "TRF-00484",
+      "TRF-00485",
+      "TRF-00486",
+      "TRF-00487"
+    ],
+    "blocked_cards": [
+      "CARD-00141",
+      "CARD-00045",
+      "CARD-00108",
+      "CARD-00068",
+      "CARD-00043",
+      "CARD-00115"
+    ],
+    "expired_cards": [
+      "CARD-00038",
+      "CARD-00112",
+      "CARD-00049",
+      "CARD-00122",
+      "CARD-00136",
+      "CARD-00129"
+    ]
+  },
+  "demo_customers": {
+    "duplicate_charge": "CUST-0002",
+    "overdue_transfer": "CUST-0027",
+    "blocked_card": "CUST-0100",
+    "expired_card": "CUST-0025",
+    "no_planted_issue": "CUST-0003"
+  }
+}

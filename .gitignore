@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Generated data & models (rebuilt by the notebook / seed script)
+backend/data/*.db
+backend/data/*.db-*
+backend/data/traces/
+backend/models/*
+!backend/models/.gitkeep
+mlruns/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+checkpoints/
+mlflow.db
+frontend/*.tsbuildinfo

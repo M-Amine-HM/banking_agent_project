@@ -1,0 +1,26 @@
+# Backend runtime (FastAPI agent). Python 3.11+.
+#
+# torch: install the CUDA build FIRST to use a local NVIDIA GPU, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# (Kaggle images already ship a CUDA build.)
+torch>=2.6
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+sqlalchemy>=2.0
+pyyaml>=6.0
+python-dotenv>=1.0
+faker>=30.0
+
+transformers>=4.50
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+
+langgraph>=1.0
+langgraph-checkpoint-sqlite>=2.0   # paused (human review) runs survive a restart
+google-genai>=1.0   # Gemini; the only LLM-specific code is in app/llm.py
+
+# tests
+pytest>=8.0
+httpx>=0.27

@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+tests/
+models/
+data/*.db
+data/*.db-*
+data/traces/

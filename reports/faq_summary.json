@@ -1,0 +1,16 @@
+{
+  "n_documents": 27,
+  "words_mean": 129.4,
+  "words_min": 88,
+  "words_max": 179,
+  "documents_per_flow": {
+    "card_payment_problem": 7,
+    "transfer_issue": 5,
+    "fees_and_charges": 5,
+    "lost_or_stolen_card": 4,
+    "balance_account_info": 2,
+    "refund_request": 2,
+    "escalate_to_human": 2
+  },
+  "handled_flows_without_document": []
+}

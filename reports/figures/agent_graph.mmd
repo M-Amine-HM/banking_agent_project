@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	route(route)
+	retrieve(retrieve)
+	escalate(escalate)
+	call_tools(call_tools)
+	draft_answer(draft_answer)
+	guardrail_check(guardrail_check)
+	answer(answer)
+	human_review(human_review)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	answer --> finalize;
+	call_tools --> draft_answer;
+	classify --> route;
+	draft_answer --> guardrail_check;
+	escalate --> finalize;
+	guardrail_check -.-> answer;
+	guardrail_check -.-> human_review;
+	human_review --> finalize;
+	retrieve -.-> call_tools;
+	retrieve -.-> escalate;
+	route --> retrieve;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

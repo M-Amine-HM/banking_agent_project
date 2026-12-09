@@ -1,0 +1,55 @@
+# Global settings for the Banking Support Agent.
+# Relative paths are resolved against the `backend/` directory.
+
+seed: 42
+
+# Fixed "today" for the synthetic bank. Every generated date is relative to it,
+# so the database is identical on every machine and every run.
+reference_date: "2026-11-30"
+
+database_path: data/bank.db          # overridden by the DATABASE_URL env var if set
+faq_dir: data/faq
+models_dir: models
+reports_dir: ../reports
+traces_dir: data/traces              # one JSON file per agent run (also stored in SQLite)
+checkpoint_path: data/checkpoints.db # LangGraph checkpointer: paused runs survive a restart
+
+synthetic_bank:
+  n_customers: 100
+  n_transactions_target: 3000
+  history_days: 90
+
+llm:
+  provider: gemini                  # the only provider-specific code is in app/llm.py
+  model: gemini-3.5-flash-lite      # https://ai.google.dev/gemini-api/docs/latest-model
+  api_key_env: GEMINI_API_KEY       # read from .env locally, Kaggle Secrets on Kaggle
+  temperature: 0.0
+  thinking_level: low               # minimal reasoning: classification and short answers
+  # List prices, used only to ESTIMATE cost in reports (free-tier calls cost nothing).
+  # Source: https://ai.google.dev/gemini-api/docs/latest-model (read 2026-12-06).
+  price_usd_per_million_tokens: {input: 0.30, output: 2.50}
+
+rag:
+  embedding_model: BAAI/bge-small-en-v1.5
+  # bge models expect this instruction in front of search queries (not in front of documents)
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  # Off: on our eval set reranking LOWERED MRR and Recall@3 vs dense-only retrieval and
+  # was 5-25x slower (two rerankers tested; see reports/rag_eval.json, notebook Section 7).
+  rerank: false
+  index_dir: models/faq_index           # built by the notebook (Step 4) or rag.build_index()
+  candidates: 10                        # FAISS hits passed to the reranker
+  top_k: 3                              # documents given to the agent
+
+classifier:
+  base_model: distilbert-base-uncased
+  model_dir: models/intent_classifier   # exported by the notebook (Step 2)
+  max_length: 64
+  # The escalation threshold is chosen on the validation set in the notebook and saved
+  # with the model (models/intent_classifier/classifier_meta.json). Set a number here
+  # only to override it.
+  confidence_threshold: null
+
+agent:
+  max_tool_rounds: 4                    # LLM <-> tools round trips before drafting the answer
+  reviewer_default: support-agent       # reviewer name when the API caller gives none

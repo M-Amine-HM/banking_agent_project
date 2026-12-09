@@ -1,0 +1,89 @@
+# Maps Banking77 intents to the 6 flows the agent handles.
+#
+# - `flows`   : each handled flow, the tools it may call and which of them are SENSITIVE.
+#               Sensitive tools never execute directly: they create a pending action
+#               that a human must approve.
+# - `intents` : Banking77 label -> flow, with a `sensitive` flag. A sensitive intent is
+#               ALWAYS sent to human review, whatever the classifier confidence.
+# - Any Banking77 intent NOT listed here goes to `default_flow` (escalate_to_human).
+
+default_flow: escalate_to_human
+
+flows:
+  card_payment_problem:
+    description: Card payment charged twice, wrong amount, pending, declined, reverted or not recognised.
+    # request_refund added after testing the agent: "please refund the duplicate payment" is
+    # classified transaction_charged_twice, so this flow must be able to queue the refund.
+    # It stays sensitive: it only creates a pending action that a human approves.
+    tools: [get_customer, get_transactions, find_duplicate_charges, get_card_status, request_refund, create_ticket]
+    sensitive_tools: [request_refund]
+
+  lost_or_stolen_card:
+    description: Card lost, stolen or compromised; the card must be blocked.
+    tools: [get_customer, get_card_status, block_card, create_ticket]
+    sensitive_tools: [block_card]
+
+  transfer_issue:
+    description: Transfer not received, still pending, failed, or questions about transfer timing.
+    tools: [get_customer, get_transfer_status, get_transactions, create_ticket]
+    sensitive_tools: []
+
+  balance_account_info:
+    description: Balance, top-ups and money received into the account.
+    tools: [get_customer, get_transactions, create_ticket]
+    sensitive_tools: []
+
+  fees_and_charges:
+    description: Fees on card payments, ATM withdrawals, currency exchange, transfers and top-ups.
+    tools: [get_customer, get_transactions, create_ticket]
+    sensitive_tools: []
+
+  refund_request:
+    description: Customer asks for a refund, or a refund has not arrived yet.
+    tools: [get_customer, get_transactions, find_duplicate_charges, request_refund, create_ticket]
+    sensitive_tools: [request_refund]
+
+intents:
+  # 1. Card payment problem
+  transaction_charged_twice:            {flow: card_payment_problem, sensitive: false}
+  card_payment_not_recognised:          {flow: card_payment_problem, sensitive: false}
+  card_payment_wrong_exchange_rate:     {flow: card_payment_problem, sensitive: false}
+  pending_card_payment:                 {flow: card_payment_problem, sensitive: false}
+  declined_card_payment:                {flow: card_payment_problem, sensitive: false}
+  "reverted_card_payment?":             {flow: card_payment_problem, sensitive: false}
+
+  # 2. Lost or stolen card (blocking the card needs human approval)
+  lost_or_stolen_card:                  {flow: lost_or_stolen_card, sensitive: true}
+  compromised_card:                     {flow: lost_or_stolen_card, sensitive: true}
+
+  # 3. Transfer not received / transfer timing
+  transfer_not_received_by_recipient:   {flow: transfer_issue, sensitive: false}
+  transfer_timing:                      {flow: transfer_issue, sensitive: false}
+  pending_transfer:                     {flow: transfer_issue, sensitive: false}
+  failed_transfer:                      {flow: transfer_issue, sensitive: false}
+  declined_transfer:                    {flow: transfer_issue, sensitive: false}
+  balance_not_updated_after_bank_transfer: {flow: transfer_issue, sensitive: false}
+
+  # 4. Balance / account information
+  # Note: Banking77 has no plain "what is my balance" intent; these are the closest ones.
+  balance_not_updated_after_cheque_or_cash_deposit: {flow: balance_account_info, sensitive: false}
+  pending_top_up:                       {flow: balance_account_info, sensitive: false}
+  receiving_money:                      {flow: balance_account_info, sensitive: false}
+  transfer_into_account:                {flow: balance_account_info, sensitive: false}
+
+  # 5. Fees and charges
+  card_payment_fee_charged:             {flow: fees_and_charges, sensitive: false}
+  cash_withdrawal_charge:               {flow: fees_and_charges, sensitive: false}
+  exchange_charge:                      {flow: fees_and_charges, sensitive: false}
+  transfer_fee_charged:                 {flow: fees_and_charges, sensitive: false}
+  top_up_by_bank_transfer_charge:       {flow: fees_and_charges, sensitive: false}
+  top_up_by_card_charge:                {flow: fees_and_charges, sensitive: false}
+  extra_charge_on_statement:            {flow: fees_and_charges, sensitive: false}
+  # Added after the Step 1 EDA: the most similar pair in Banking77 (cosine 0.81) is
+  # card_payment_wrong_exchange_rate <-> wrong_exchange_rate_for_cash_withdrawal.
+  # Routing both to handled flows avoids sending one of them to a human by mistake.
+  wrong_exchange_rate_for_cash_withdrawal: {flow: fees_and_charges, sensitive: false}
+
+  # 6. Refund request (issuing a refund needs human approval)
+  request_refund:                       {flow: refund_request, sensitive: true}
+  Refund_not_showing_up:                {flow: refund_request, sensitive: false}

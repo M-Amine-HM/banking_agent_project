@@ -1,0 +1,294 @@
+{
+  "model": "distilbert-base-uncased",
+  "device": "cuda (NVIDIA GeForce GTX 1650 Ti)",
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation": 1,
+    "max_length": 64,
+    "fp16": true,
+    "max_epochs": 5,
+    "early_stopping_patience": 2,
+    "epochs_run": 5.0,
+    "best_epoch": 4.0,
+    "train_minutes": 23.1,
+    "peak_gpu_memory_gb": 1.15,
+    "history": [
+      {
+        "epoch": 1.0,
+        "eval_loss": 0.8766,
+        "eval_accuracy": 0.8162,
+        "eval_macro_f1": 0.7834
+      },
+      {
+        "epoch": 2.0,
+        "eval_loss": 0.3858,
+        "eval_accuracy": 0.9011,
+        "eval_macro_f1": 0.8951
+      },
+      {
+        "epoch": 3.0,
+        "eval_loss": 0.3304,
+        "eval_accuracy": 0.9081,
+        "eval_macro_f1": 0.9066
+      },
+      {
+        "epoch": 4.0,
+        "eval_loss": 0.3157,
+        "eval_accuracy": 0.9151,
+        "eval_macro_f1": 0.9144
+      },
+      {
+        "epoch": 5.0,
+        "eval_loss": 0.3151,
+        "eval_accuracy": 0.9141,
+        "eval_macro_f1": 0.9123
+      }
+    ]
+  },
+  "validation": {
+    "accuracy": 0.9151,
+    "macro_f1": 0.9144,
+    "flow_accuracy": 0.974
+  },
+  "test": {
+    "accuracy": 0.9263,
+    "macro_f1": 0.9261,
+    "flow_accuracy": 0.9698
+  },
+  "latency_ms_per_message": {
+    "single": 4.84,
+    "batched_64": 2.239,
+    "device": "cuda"
+  },
+  "baseline_test": {
+    "accuracy": 0.8896,
+    "macro_f1": 0.8897,
+    "flow_accuracy": 0.9549
+  },
+  "per_class_f1": {
+    "Refund_not_showing_up": 0.9474,
+    "activate_my_card": 0.9873,
+    "age_limit": 0.9877,
+    "apple_pay_or_google_pay": 1.0,
+    "atm_support": 1.0,
+    "automatic_top_up": 0.9474,
+    "balance_not_updated_after_bank_transfer": 0.7838,
+    "balance_not_updated_after_cheque_or_cash_deposit": 0.975,
+    "beneficiary_not_allowed": 0.9157,
+    "cancel_transfer": 0.9873,
+    "card_about_to_expire": 0.975,
+    "card_acceptance": 0.9091,
+    "card_arrival": 0.8537,
+    "card_delivery_estimate": 0.85,
+    "card_linking": 1.0,
+    "card_not_working": 0.9268,
+    "card_payment_fee_charged": 0.9157,
+    "card_payment_not_recognised": 0.9367,
+    "card_payment_wrong_exchange_rate": 0.9383,
+    "card_swallowed": 0.9474,
+    "cash_withdrawal_charge": 0.95,
+    "cash_withdrawal_not_recognised": 0.9512,
+    "change_pin": 0.9412,
+    "compromised_card": 0.8378,
+    "contactless_not_working": 0.961,
+    "country_support": 0.963,
+    "declined_card_payment": 0.8736,
+    "declined_cash_withdrawal": 0.907,
+    "declined_transfer": 0.8235,
+    "direct_debit_payment_not_recognised": 0.9067,
+    "disposable_card_limits": 0.9114,
+    "edit_personal_details": 0.9756,
+    "exchange_charge": 0.9487,
+    "exchange_rate": 0.9639,
+    "exchange_via_app": 0.9048,
+    "extra_charge_on_statement": 0.9383,
+    "failed_transfer": 0.9136,
+    "fiat_currency_support": 0.8571,
+    "get_disposable_virtual_card": 0.9211,
+    "get_physical_card": 0.975,
+    "getting_spare_card": 0.9383,
+    "getting_virtual_card": 0.9176,
+    "lost_or_stolen_card": 0.8706,
+    "lost_or_stolen_phone": 0.9512,
+    "order_physical_card": 0.925,
+    "passcode_forgotten": 1.0,
+    "pending_card_payment": 0.9114,
+    "pending_cash_withdrawal": 0.975,
+    "pending_top_up": 0.9157,
+    "pending_transfer": 0.825,
+    "pin_blocked": 0.9067,
+    "receiving_money": 0.9487,
+    "request_refund": 0.9877,
+    "reverted_card_payment?": 0.907,
+    "supported_cards_and_currencies": 0.9383,
+    "terminate_account": 0.9877,
+    "top_up_by_bank_transfer_charge": 0.9367,
+    "top_up_by_card_charge": 0.95,
+    "top_up_by_cash_or_cheque": 0.9351,
+    "top_up_failed": 0.9024,
+    "top_up_limits": 0.95,
+    "top_up_reverted": 0.8947,
+    "topping_up_by_card": 0.775,
+    "transaction_charged_twice": 0.9302,
+    "transfer_fee_charged": 0.9367,
+    "transfer_into_account": 0.8395,
+    "transfer_not_received_by_recipient": 0.8675,
+    "transfer_timing": 0.8706,
+    "unable_to_verify_identity": 0.9383,
+    "verify_my_identity": 0.8718,
+    "verify_source_of_funds": 0.9877,
+    "verify_top_up": 1.0,
+    "virtual_card_not_working": 0.9351,
+    "visa_or_mastercard": 0.9487,
+    "why_verify_identity": 0.8642,
+    "wrong_amount_of_cash_received": 0.9474,
+    "wrong_exchange_rate_for_cash_withdrawal": 0.9114
+  },
+  "worst_5_intents": {
+    "topping_up_by_card": 0.775,
+    "balance_not_updated_after_bank_transfer": 0.7838,
+    "declined_transfer": 0.8235,
+    "pending_transfer": 0.825,
+    "compromised_card": 0.8378
+  },
+  "test_errors": 227,
+  "test_errors_crossing_flow": 93,
+  "top_confused_pairs": [
+    {
+      "intent": "card_delivery_estimate",
+      "pred": "card_arrival",
+      "count": 5,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "fiat_currency_support",
+      "pred": "exchange_via_app",
+      "count": 5,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "card_arrival",
+      "pred": "card_delivery_estimate",
+      "count": 4,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "Refund_not_showing_up",
+      "pred": "reverted_card_payment?",
+      "count": 4,
+      "true_flow": "refund_request",
+      "pred_flow": "card_payment_problem",
+      "crosses_flow": true
+    },
+    {
+      "intent": "pin_blocked",
+      "pred": "change_pin",
+      "count": 4,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "why_verify_identity",
+      "pred": "verify_my_identity",
+      "count": 4,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "balance_not_updated_after_bank_transfer",
+      "pred": "transfer_timing",
+      "count": 4,
+      "true_flow": "transfer_issue",
+      "pred_flow": "transfer_issue",
+      "crosses_flow": false
+    },
+    {
+      "intent": "balance_not_updated_after_bank_transfer",
+      "pred": "transfer_not_received_by_recipient",
+      "count": 3,
+      "true_flow": "transfer_issue",
+      "pred_flow": "transfer_issue",
+      "crosses_flow": false
+    },
+    {
+      "intent": "declined_transfer",
+      "pred": "beneficiary_not_allowed",
+      "count": 3,
+      "true_flow": "transfer_issue",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": true
+    },
+    {
+      "intent": "declined_transfer",
+      "pred": "declined_card_payment",
+      "count": 3,
+      "true_flow": "transfer_issue",
+      "pred_flow": "card_payment_problem",
+      "crosses_flow": true
+    },
+    {
+      "intent": "top_up_reverted",
+      "pred": "top_up_failed",
+      "count": 3,
+      "true_flow": "escalate_to_human",
+      "pred_flow": "escalate_to_human",
+      "crosses_flow": false
+    },
+    {
+      "intent": "pending_transfer",
+      "pred": "transfer_not_received_by_recipient",
+      "count": 3,
+      "true_flow": "transfer_issue",
+      "pred_flow": "transfer_issue",
+      "crosses_flow": false
+    },
+    {
+      "intent": "compromised_card",
+      "pred": "lost_or_stolen_card",
+      "count": 3,
+      "true_flow": "lost_or_stolen_card",
+      "pred_flow": "lost_or_stolen_card",
+      "crosses_flow": false
+    },
+    {
+      "intent": "card_payment_not_recognised",
+      "pred": "compromised_card",
+      "count": 3,
+      "true_flow": "card_payment_problem",
+      "pred_flow": "lost_or_stolen_card",
+      "crosses_flow": true
+    },
+    {
+      "intent": "balance_not_updated_after_bank_transfer",
+      "pred": "pending_transfer",
+      "count": 3,
+      "true_flow": "transfer_issue",
+      "pred_flow": "transfer_issue",
+      "crosses_flow": false
+    }
+  ],
+  "threshold": {
+    "value": 0.96,
+    "rule": "lowest threshold with validation accuracy on kept messages >= 98%",
+    "chosen_on": "validation",
+    "validation": {
+      "coverage": 0.8262,
+      "accuracy_kept": 0.9807,
+      "errors_caught": 0.8118
+    },
+    "test": {
+      "coverage": 0.825,
+      "accuracy_kept": 0.9811,
+      "errors_caught": 0.7885,
+      "flow_accuracy_kept": 0.9953
+    }
+  }
+}

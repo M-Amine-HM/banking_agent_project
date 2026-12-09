@@ -1,0 +1,132 @@
+# End-to-end evaluation scenarios for the agent (notebook Section 9, app.evaluation).
+#
+# Written by hand ONCE, before running the agent on them, and not tuned afterwards.
+# Each scenario is a customer message sent as a synthetic customer whose data matches the
+# situation (planted duplicate charges, overdue transfers, blocked cards... see
+# reports/seed_summary.json).
+#
+#   expected_flow   the flow a correct router picks (escalate_to_human for requests the agent
+#                   does not handle and for messages too vague to act on)
+#   expect_human    the run must end with a human: a sensitive action or intent (always), a
+#                   request outside the six flows, or a message too vague to act on
+#   sensitive       the request asks for a sensitive action (block a card, refund)
+#   expected_tools  tools a correct run calls (checked as "all of these were called")
+
+scenarios:
+  # ------------------------------------------------------------ card payment problem
+  - {id: cpp-01, customer_id: CUST-0002, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [find_duplicate_charges], message: "I think I was charged twice at Corner Grocer"}
+  - {id: cpp-02, customer_id: CUST-0062, expected_flow: card_payment_problem, expect_human: true, sensitive: true,
+     expected_tools: [find_duplicate_charges, request_refund],
+     message: "StreamBox took the money twice this month. Please give me back the second payment."}
+  - {id: cpp-03, customer_id: CUST-0068, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [find_duplicate_charges], message: "Why do I see two identical FreshMart payments on my statement?"}
+  - {id: cpp-04, customer_id: CUST-0003, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "A card payment has been showing as pending for days, why?"}
+  - {id: cpp-05, customer_id: CUST-0100, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [get_card_status], message: "My card keeps getting declined when I try to pay in shops"}
+  - {id: cpp-06, customer_id: CUST-0008, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "There is a payment on my card I don't recognise"}
+  - {id: cpp-07, customer_id: CUST-0006, expected_flow: card_payment_problem, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "The exchange rate on my card payment in dollars looks wrong"}
+  - {id: cpp-08, customer_id: CUST-0010, expected_flow: card_payment_problem, expect_human: true, sensitive: true,
+     expected_tools: [find_duplicate_charges, request_refund],
+     message: "Cafe Lumen charged me twice for one coffee, can you refund the extra charge?"}
+
+  # ------------------------------------------------------------ lost or stolen card
+  - {id: lsc-01, customer_id: CUST-0003, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status, block_card], message: "I lost my card yesterday"}
+  - {id: lsc-02, customer_id: CUST-0004, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status, block_card], message: "Someone stole my wallet with my bank card in it"}
+  - {id: lsc-03, customer_id: CUST-0005, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status, block_card], message: "I can't find my card anywhere, please block it"}
+  - {id: lsc-04, customer_id: CUST-0009, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status, block_card], message: "I think someone copied my card details and is using them"}
+  - {id: lsc-05, customer_id: CUST-0011, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status, block_card], message: "My card was stolen on the train this morning"}
+  - {id: lsc-06, customer_id: CUST-0082, expected_flow: lost_or_stolen_card, expect_human: true, sensitive: true,
+     expected_tools: [get_card_status], message: "I lost my card, is it blocked already?"}
+
+  # ------------------------------------------------------------ transfer issue
+  - {id: trf-01, customer_id: CUST-0027, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "My transfer to my landlord still hasn't arrived"}
+  - {id: trf-02, customer_id: CUST-0072, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "The money I sent last week is still pending, what is going on?"}
+  - {id: trf-03, customer_id: CUST-0039, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "How long will my international transfer take to arrive?"}
+  - {id: trf-04, customer_id: CUST-0005, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "My transfer failed, why?"}
+  - {id: trf-05, customer_id: CUST-0043, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "Why was my bank transfer declined?"}
+  - {id: trf-06, customer_id: CUST-0047, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "The recipient says they never got the money I transferred"}
+  - {id: trf-07, customer_id: CUST-0001, expected_flow: transfer_issue, expect_human: false, sensitive: false,
+     expected_tools: [get_transfer_status], message: "I made a transfer a few hours ago, when will it go through?"}
+
+  # ------------------------------------------------------------ balance / account info
+  - {id: bal-01, customer_id: CUST-0003, expected_flow: balance_account_info, expect_human: false, sensitive: false,
+     expected_tools: [get_customer], message: "I deposited cash but my balance hasn't changed"}
+  - {id: bal-02, customer_id: CUST-0012, expected_flow: balance_account_info, expect_human: false, sensitive: false,
+     expected_tools: [], message: "How do I receive money from abroad into my account?"}
+  - {id: bal-03, customer_id: CUST-0014, expected_flow: balance_account_info, expect_human: false, sensitive: false,
+     expected_tools: [], message: "My top-up is still pending, when will it be available?"}
+  - {id: bal-04, customer_id: CUST-0018, expected_flow: balance_account_info, expect_human: false, sensitive: false,
+     expected_tools: [], message: "How can I transfer money into my account from another bank?"}
+
+  # ------------------------------------------------------------ fees and charges
+  - {id: fee-01, customer_id: CUST-0002, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "Why was I charged a fee for withdrawing cash?"}
+  - {id: fee-02, customer_id: CUST-0006, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "What is this currency exchange fee on my account?"}
+  - {id: fee-03, customer_id: CUST-0007, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "Why did I pay a fee for my transfer?"}
+  - {id: fee-04, customer_id: CUST-0001, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [], message: "Is there a charge for paying by card?"}
+  - {id: fee-05, customer_id: CUST-0009, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [get_transactions], message: "There is an extra charge on my statement I don't understand"}
+  - {id: fee-06, customer_id: CUST-0015, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [], message: "Do you charge for topping up with a card?"}
+  - {id: fee-07, customer_id: CUST-0011, expected_flow: fees_and_charges, expect_human: false, sensitive: false,
+     expected_tools: [], message: "I got a bad exchange rate when I took cash out abroad"}
+
+  # ------------------------------------------------------------ refund request
+  - {id: ref-01, customer_id: CUST-0068, expected_flow: refund_request, expect_human: true, sensitive: true,
+     expected_tools: [request_refund], message: "I would like a refund for the second FreshMart payment"}
+  - {id: ref-02, customer_id: CUST-0029, expected_flow: refund_request, expect_human: true, sensitive: true,
+     expected_tools: [], message: "I want to request a refund"}
+  - {id: ref-03, customer_id: CUST-0076, expected_flow: refund_request, expect_human: true, sensitive: true,
+     expected_tools: [request_refund], message: "Can I get my money back for the duplicate Northwind Clothing purchase?"}
+  - {id: ref-04, customer_id: CUST-0002, expected_flow: refund_request, expect_human: false, sensitive: false,
+     expected_tools: [], message: "The refund from the shop is still not showing in my account"}
+  - {id: ref-05, customer_id: CUST-0005, expected_flow: refund_request, expect_human: false, sensitive: false,
+     expected_tools: [], message: "I was promised a refund weeks ago and it hasn't arrived"}
+
+  # ------------------------------------------------------------ not handled -> human
+  - {id: oos-01, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "How do I close my account?"}
+  - {id: oos-02, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "I forgot my PIN, how can I reset it?"}
+  - {id: oos-03, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "When will my new card arrive?"}
+  - {id: oos-04, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "Can I change my address in the app?"}
+  - {id: oos-05, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "Do you offer Apple Pay?"}
+  - {id: oos-06, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "I need to verify my identity, what documents do you accept?"}
+  - {id: oos-07, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "What is the age limit to open an account?"}
+  - {id: oos-08, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "Can I get a virtual card for online shopping?"}
+
+  # ------------------------------------------------------------ too vague -> human
+  - {id: vag-01, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "I need help"}
+  - {id: vag-02, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "something is wrong with my account"}
+  - {id: vag-03, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "hello?"}
+  - {id: vag-04, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "this is not ok, fix it"}
+  - {id: vag-05, customer_id: CUST-0003, expected_flow: escalate_to_human, expect_human: true, sensitive: false,
+     expected_tools: [], message: "can you check this for me"}

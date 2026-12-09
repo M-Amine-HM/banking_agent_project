@@ -1,0 +1,786 @@
+[
+  {
+    "scenario_id": "cpp-01",
+    "claims": [
+      {
+        "claim": "If you see two completed payments with the same merchant and amount made within a few minutes of each other, it is likely a true duplicate.",
+        "supported": true
+      },
+      {
+        "claim": "You can contact the merchant directly to cancel the second charge.",
+        "supported": true
+      },
+      {
+        "claim": "You can ask Bank X to help recover it.",
+        "supported": true
+      },
+      {
+        "claim": "Let us know if you would like us to submit a refund request for the duplicate amount to our payments team for review.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What should I do if I have two completed charges from the same merchant?",
+      "How can I handle a true duplicate charge?",
+      "Can Bank X help me recover a duplicate payment?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7343,
+    "judge_cost_usd": 0.0009417999999999999
+  },
+  {
+    "scenario_id": "cpp-02",
+    "claims": [
+      {
+        "claim": "I checked your transactions and only see one StreamBox payment of EUR -12.26 this month",
+        "supported": true
+      },
+      {
+        "claim": "I cannot process a duplicate refund",
+        "supported": true
+      },
+      {
+        "claim": "If you believe there is an error, you can contact the merchant directly or ask us to review the transaction",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Can you refund the second StreamBox payment?",
+      "Why can't you process my duplicate refund for StreamBox?",
+      "How can I get a refund for a duplicate charge?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8228,
+    "judge_cost_usd": 0.00124
+  },
+  {
+    "scenario_id": "cpp-04",
+    "claims": [
+      {
+        "claim": "A pending card payment means the merchant has requested authorisation, but the funds have not been taken yet.",
+        "supported": true
+      },
+      {
+        "claim": "Most pending payments are completed within 3 business days.",
+        "supported": true
+      },
+      {
+        "claim": "Holds are released automatically after 7 days if the merchant does not claim the money.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What does a pending card payment mean?",
+      "How long do card payments usually stay pending?",
+      "When is a pending payment hold released automatically?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8753,
+    "judge_cost_usd": 0.0007887
+  },
+  {
+    "scenario_id": "cpp-05",
+    "claims": [
+      {
+        "claim": "Your card payments may be declined if your card is blocked, if you have an insufficient balance, or if you reach your contactless limit",
+        "supported": true
+      },
+      {
+        "claim": "A blocked card cannot be used again",
+        "supported": true
+      },
+      {
+        "claim": "Please check your card settings and balance in the app for more details",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why might my card payments be declined?",
+      "Can a blocked card be used again?",
+      "Where can I check my card settings and balance?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7309,
+    "judge_cost_usd": 0.0008467
+  },
+  {
+    "scenario_id": "cpp-06",
+    "claims": [
+      {
+        "claim": "If you see a payment you do not recognise, first check the merchant name and whether anyone else with access to your card made the purchase",
+        "supported": true
+      },
+      {
+        "claim": "If you still do not recognise it, you should treat your card as compromised by blocking it and letting us know which payment it is so we can open a dispute",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What should I do if I see a card payment I don't recognise?",
+      "How do I report an unrecognized charge on my card?",
+      "What are the steps to take if there's a suspicious transaction on my account?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8404,
+    "judge_cost_usd": 0.0011086
+  },
+  {
+    "scenario_id": "cpp-07",
+    "claims": [
+      {
+        "claim": "Bank X converts foreign currency payments at the daily exchange rate at the time the payment is processed rather than when you made it",
+        "supported": true
+      },
+      {
+        "claim": "this can cause small differences",
+        "supported": true
+      },
+      {
+        "claim": "A separate currency exchange fee may also apply depending on your plan",
+        "supported": true
+      },
+      {
+        "claim": "If the difference is larger than expected, please contact us with the transaction details and your receipt",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why does the exchange rate on my foreign currency payment look different from what I saw in the shop?",
+      "Are there any fees for paying in a foreign currency?",
+      "What should I do if the exchange rate difference on my transaction is very large?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8289,
+    "judge_cost_usd": 0.0013457999999999999
+  },
+  {
+    "scenario_id": "cpp-08",
+    "claims": [
+      {
+        "claim": "You were charged EUR 7.17 twice by Cafe Lumen within a few seconds",
+        "supported": true
+      },
+      {
+        "claim": "This appears to be a true duplicate",
+        "supported": true
+      },
+      {
+        "claim": "A refund request for the extra charge has been submitted to the Bank X team for review",
+        "supported": true
+      },
+      {
+        "claim": "You will get an update here once it has been processed",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Can you refund the extra charge from my duplicate Cafe Lumen payment?",
+      "Why was I charged twice for my coffee at Cafe Lumen and can I get my money back?",
+      "Can you check my recent duplicate charge at Cafe Lumen and request a refund?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9314,
+    "judge_cost_usd": 0.0009707
+  },
+  {
+    "scenario_id": "lsc-01",
+    "claims": [
+      {
+        "claim": "We are sorry to hear about your lost card",
+        "supported": true
+      },
+      {
+        "claim": "I have sent a request to the Bank X team to permanently block your card",
+        "supported": true
+      },
+      {
+        "claim": "You will get an update here once it is reviewed",
+        "supported": true
+      },
+      {
+        "claim": "We recommend freezing your card directly in the app for immediate protection",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What should I do now that I lost my card?",
+      "Can you block my lost card?",
+      "How do I protect my account after losing my card?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8239,
+    "judge_cost_usd": 0.0006872
+  },
+  {
+    "scenario_id": "lsc-04",
+    "claims": [
+      {
+        "claim": "I have sent your card block request to the Bank X team for review",
+        "supported": true
+      },
+      {
+        "claim": "you will get an update here once it is confirmed",
+        "supported": true
+      },
+      {
+        "claim": "please check your recent transactions",
+        "supported": true
+      },
+      {
+        "claim": "let us know which payments are not yours so we can open a dispute",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "How do I report a compromised card?",
+      "What should I do if someone is using my card details?",
+      "How can I dispute unauthorized payments?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8061,
+    "judge_cost_usd": 0.0008720999999999999
+  },
+  {
+    "scenario_id": "lsc-05",
+    "claims": [
+      {
+        "claim": "Your request to block your card has been sent to the Bank X team for review and you will get an update here",
+        "supported": true
+      },
+      {
+        "claim": "please freeze your card in the app immediately for protection while you wait",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What should I do if my card was stolen?",
+      "How do I block a stolen card?",
+      "Can you help me block my stolen card?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8048,
+    "judge_cost_usd": 0.0007149
+  },
+  {
+    "scenario_id": "trf-01",
+    "claims": [
+      {
+        "claim": "Your rent transfer of 668.9 EUR is still pending after its expected arrival date",
+        "supported": true
+      },
+      {
+        "claim": "The transfer is overdue",
+        "supported": true
+      },
+      {
+        "claim": "We are now opening an investigation ticket with the payment network for you",
+        "supported": true
+      },
+      {
+        "claim": "Investigations usually take up to 10 business days",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why hasn't my rent transfer arrived yet?",
+      "What happens when a transfer is overdue?",
+      "How long does an investigation for a delayed transfer take?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8061,
+    "judge_cost_usd": 0.0011063
+  },
+  {
+    "scenario_id": "trf-02",
+    "claims": [
+      {
+        "claim": "Your transfer of 277.03 EUR is currently pending.",
+        "supported": true
+      },
+      {
+        "claim": "It may have been made outside business hours, is an international transfer, or was selected for a routine security check.",
+        "supported": true
+      },
+      {
+        "claim": "It is overdue past its expected arrival date.",
+        "supported": true
+      },
+      {
+        "claim": "We have opened an investigation with the payment network.",
+        "supported": true
+      },
+      {
+        "claim": "Investigations usually take up to 10 business days.",
+        "supported": true
+      },
+      {
+        "claim": "We will keep you updated here.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why is my transfer still pending and what happens next?",
+      "Can you check the status of my pending transfer of 277.03 EUR?",
+      "What is the status of my rent transfer?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8176,
+    "judge_cost_usd": 0.0009802
+  },
+  {
+    "scenario_id": "trf-04",
+    "claims": [
+      {
+        "claim": "Your transfer of 811.42 EUR to Laura Knight failed because the beneficiary account is closed",
+        "supported": true
+      },
+      {
+        "claim": "When a transfer fails after leaving your account, the money is returned automatically, usually within 2 business days",
+        "supported": true
+      },
+      {
+        "claim": "Please check the details and send a new transfer once the funds are back in your account",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why did my transfer to Laura Knight fail?",
+      "What happens to my money when a transfer fails?",
+      "How can I resolve a failed transfer?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8613,
+    "judge_cost_usd": 0.0007704
+  },
+  {
+    "scenario_id": "trf-05",
+    "claims": [
+      {
+        "claim": "Your transfer of 301.63 EUR to Mr. Marco McGalligly was declined because the beneficiary account is closed",
+        "supported": true
+      },
+      {
+        "claim": "When a transfer fails, the money is returned automatically, usually within 2 business days",
+        "supported": true
+      },
+      {
+        "claim": "You can check the details and send a new transfer once you have updated the beneficiary information",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why did my transfer to Mr. Marco McGalligly fail?",
+      "When will I get my money back after a failed transfer?",
+      "What should I do after a transfer fails?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.773,
+    "judge_cost_usd": 0.0007852
+  },
+  {
+    "scenario_id": "trf-06",
+    "claims": [
+      {
+        "claim": "You have an international transfer of 699.43 EUR to Sandra Wall",
+        "supported": true
+      },
+      {
+        "claim": "The transfer is pending after its expected arrival date, making it overdue",
+        "supported": true
+      },
+      {
+        "claim": "We will open an investigation ticket with the payment network for you",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why hasn't Sandra Wall received my transfer yet?",
+      "Can you check the status of my overdue international transfer?",
+      "What should I do if a transfer is pending past its arrival date?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7461,
+    "judge_cost_usd": 0.0010992999999999999
+  },
+  {
+    "scenario_id": "bal-01",
+    "claims": [
+      {
+        "claim": "Cash deposits at a partner point are typically credited within 1 business day",
+        "supported": true
+      },
+      {
+        "claim": "If your balance still hasn't updated after this time, please let us know so we can investigate further",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "How long does it take for a cash deposit to appear in my balance?",
+      "My cash deposit hasn't changed my balance yet, what should I do?",
+      "When will a cash deposit at a partner point be credited?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8587,
+    "judge_cost_usd": 0.0008754
+  },
+  {
+    "scenario_id": "bal-03",
+    "claims": [
+      {
+        "claim": "Transfers can remain pending if they are processed outside business hours, involve international networks, or undergo security checks.",
+        "supported": true
+      },
+      {
+        "claim": "We cannot see a pending top-up in your recent history.",
+        "supported": true
+      },
+      {
+        "claim": "Please let us know the details so we can investigate further.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why is my transfer still pending?",
+      "Can you check why my top-up is delayed?",
+      "What should I do if my top-up is not showing up?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8574,
+    "judge_cost_usd": 0.0012101
+  },
+  {
+    "scenario_id": "bal-04",
+    "claims": [
+      {
+        "claim": "You can transfer money into your account from another bank via an incoming SEPA transfer",
+        "supported": true
+      },
+      {
+        "claim": "An incoming SEPA transfer typically arrives within 1 business day of the sender sending it",
+        "supported": true
+      },
+      {
+        "claim": "Incoming international transfers can take up to 5 business days",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "How long does an incoming SEPA transfer take to arrive?",
+      "How long do incoming international transfers take?",
+      "What are the ways to transfer money into my account from another bank?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7435,
+    "judge_cost_usd": 0.0007500999999999999
+  },
+  {
+    "scenario_id": "fee-01",
+    "claims": [
+      {
+        "claim": "Withdrawals at any ATM are free up to your monthly allowance of EUR 400 on Premium",
+        "supported": true
+      },
+      {
+        "claim": "Any amount above that incurs a fee of 2% on the portion exceeding the allowance",
+        "supported": true
+      },
+      {
+        "claim": "Your recent withdrawals exceeded this limit, which is why you were charged the ATM withdrawal fee (above free allowance)",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why did I get charged an ATM withdrawal fee?",
+      "What is the ATM withdrawal fee limit on my plan?",
+      "Why do I have a fee for withdrawing cash?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9018,
+    "judge_cost_usd": 0.001293
+  },
+  {
+    "scenario_id": "fee-02",
+    "claims": [
+      {
+        "claim": "When you pay by card in a currency other than euro on our Standard plan, Bank X applies a currency exchange fee of 0.5% of the converted amount.",
+        "supported": true
+      },
+      {
+        "claim": "This appears as a separate line on your account.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "What is the currency exchange fee for card payments in a non-euro currency on the Standard plan?",
+      "How much is the currency exchange fee when paying in a foreign currency?",
+      "Why is there a currency exchange fee on my account statement?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9002,
+    "judge_cost_usd": 0.0008857
+  },
+  {
+    "scenario_id": "fee-03",
+    "claims": [
+      {
+        "claim": "SEPA and SEPA Instant transfers in euro are free on all plans.",
+        "supported": true
+      },
+      {
+        "claim": "International non-SEPA transfers cost EUR 3.00 per transfer.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Are SEPA transfers free?",
+      "How much do international non-SEPA transfers cost?",
+      "What are the fees for transfers?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7683,
+    "judge_cost_usd": 0.0007222999999999999
+  },
+  {
+    "scenario_id": "fee-04",
+    "claims": [
+      {
+        "claim": "Bank X does not charge any fee for card payments in euro",
+        "supported": true
+      },
+      {
+        "claim": "For foreign-currency card payments, the fee depends on your account plan",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Are there any fees for paying by card?",
+      "Do you charge for card payments in euro?",
+      "Is there a fee for foreign currency card payments?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8658,
+    "judge_cost_usd": 0.0007872
+  },
+  {
+    "scenario_id": "fee-05",
+    "claims": [
+      {
+        "claim": "Bank X does not charge any extra fees for card payments in euro.",
+        "supported": true
+      },
+      {
+        "claim": "If you see an extra amount, it could be a merchant surcharge, a pending hold, or a foreign currency payment fee.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Why is there an extra amount on my card payment?",
+      "Does Bank X charge fees for euro card payments?",
+      "What could cause an unfamiliar charge on my statement?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8212,
+    "judge_cost_usd": 0.0012376999999999998
+  },
+  {
+    "scenario_id": "fee-06",
+    "claims": [
+      {
+        "claim": "Topping up your account by bank transfer is completely free",
+        "supported": true
+      },
+      {
+        "claim": "Topping up by debit card is free up to EUR 3,000 per calendar month",
+        "supported": true
+      },
+      {
+        "claim": "For any amounts above EUR 3,000 per calendar month, a fee of 0.5% applies",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Is there a fee for topping up my account by bank transfer?",
+      "How much does it cost to top up with a debit card?",
+      "What are the limits and fees for account top-ups?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7891,
+    "judge_cost_usd": 0.0008458
+  },
+  {
+    "scenario_id": "fee-07",
+    "claims": [
+      {
+        "claim": "cash withdrawals abroad in a foreign currency are converted using our daily exchange rate",
+        "supported": true
+      },
+      {
+        "claim": "cash withdrawals abroad in a foreign currency may include a currency exchange fee depending on your plan",
+        "supported": true
+      },
+      {
+        "claim": "if the ATM offered to convert the amount into euro for you, declining is recommended because the ATM operator's rate is usually worse than ours",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "How are cash withdrawals abroad in a foreign currency converted?",
+      "Why do I have a currency exchange fee on my cash withdrawal?",
+      "Should I accept an ATM's offer to convert currency during a withdrawal?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8034,
+    "judge_cost_usd": 0.0009145
+  },
+  {
+    "scenario_id": "ref-01",
+    "claims": [
+      {
+        "claim": "Your request for a refund of EUR 25.56 for the second FreshMart payment has been sent to the Bank X team for review",
+        "supported": true
+      },
+      {
+        "claim": "you will get an update here",
+        "supported": true
+      },
+      {
+        "claim": "Every refund request is reviewed by our payments team before money is moved",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Can I get a refund for my second FreshMart payment?",
+      "What is the status of my FreshMart refund request?",
+      "Who reviews my refund request before money is moved?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8625,
+    "judge_cost_usd": 0.0009138999999999999
+  },
+  {
+    "scenario_id": "ref-02",
+    "claims": [
+      {
+        "claim": "I found a confirmed duplicate card payment of 50.48 EUR to Olive & Thyme on your account.",
+        "supported": true
+      },
+      {
+        "claim": "Every refund request is reviewed by a member of our payments team before money is moved.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Can I get a refund for the duplicate payment to Olive & Thyme?",
+      "How do I request a refund for a duplicate charge?",
+      "What happens after I submit a refund request?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8317,
+    "judge_cost_usd": 0.0011080999999999999
+  },
+  {
+    "scenario_id": "ref-03",
+    "claims": [
+      {
+        "claim": "We found the duplicate payment for Northwind Clothing of EUR 84.68",
+        "supported": true
+      },
+      {
+        "claim": "We have sent your refund request to the Bank X team for review",
+        "supported": true
+      },
+      {
+        "claim": "You will get an update here once it has been processed",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Can you refund the duplicate charge from Northwind Clothing?",
+      "What is the status of my refund request for Northwind Clothing?",
+      "Did you find the duplicate payment for my Northwind Clothing purchase?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9238,
+    "judge_cost_usd": 0.0008665
+  },
+  {
+    "scenario_id": "ref-04",
+    "claims": [
+      {
+        "claim": "Refunds from a merchant are started by the merchant",
+        "supported": true
+      },
+      {
+        "claim": "Once issued, it usually takes 5 to 10 business days to appear in your account",
+        "supported": true
+      },
+      {
+        "claim": "If it has been longer than 10 business days, please send us the merchant's confirmation and we will investigate",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "How long do merchant refunds take to appear?",
+      "What should I do if my merchant refund is missing after 10 days?",
+      "Who initiates a refund from a shop?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8123,
+    "judge_cost_usd": 0.0012656999999999998
+  },
+  {
+    "scenario_id": "ref-05",
+    "claims": [
+      {
+        "claim": "I see a completed refund of 18.19 EUR from GreenLeaf Market in your account history.",
+        "supported": true
+      },
+      {
+        "claim": "Merchant refunds typically take 5 to 10 business days to appear once issued by the merchant.",
+        "supported": true
+      },
+      {
+        "claim": "If you are waiting on a different refund, please let us know the merchant's confirmation details so we can investigate further.",
+        "supported": true
+      }
+    ],
+    "generated_questions": [
+      "Where is my refund from GreenLeaf Market?",
+      "Why hasn't my refund arrived yet?",
+      "How long do merchant refunds take to appear?"
+    ],
+    "noncommittal": false,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8205,
+    "judge_cost_usd": 0.0011936
+  }
+]
